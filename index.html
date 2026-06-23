@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemandFlow Pro</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <h2>DemandFlow</h2>
+
+    <button onclick="show('dashboard')">📊 Dashboard</button>
+    <button onclick="show('tasks')">📝 Demandas</button>
+    <button onclick="show('history')">📅 Histórico</button>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+      <h1>Dashboard</h1>
+
+      <div class="grid">
+        <div class="card">Total <h2 id="total">0</h2></div>
+        <div class="card">Concluídas <h2 id="done">0</h2></div>
+        <div class="card">Pendentes <h2 id="pending">0</h2></div>
+      </div>
+
+      <div class="charts">
+        <canvas id="pieChart"></canvas>
+        <canvas id="barChart"></canvas>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="page">
+      <h1>Demandas</h1>
+
+      <button class="top-btn" onclick="openModal()">➕ Nova Demanda</button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Prioridade</th>
+            <th>Status</th>
+            <th>Data</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody id="taskTable"></tbody>
+      </table>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page">
+      <h1>Histórico</h1>
+
+      <div class="filter-box">
+        <button onclick="filterHistory('all')">Todos</button>
+        <button onclick="filterHistory('Criado')">Criados</button>
+        <button onclick="filterHistory('Editado')">Editados</button>
+        <button onclick="filterHistory('Concluído')">Concluídos</button>
+        <button onclick="filterHistory('Excluído')">Excluídos</button>
+
+        <button class="top-btn" onclick="clearHistory()">🗑️ Limpar Histórico</button>
+      </div>
+
+      <div id="historyList"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="box">
+
+    <h2 id="modalTitle">Nova Demanda</h2>
+
+    <input id="title" placeholder="Título">
+    <textarea id="desc" placeholder="Descrição"></textarea>
+    <input type="date" id="date">
+
+    <select id="priority">
+      <option value="baixa">🟢 Baixa</option>
+      <option value="media">🟡 Média</option>
+      <option value="alta">🔴 Alta</option>
+    </select>
+
+    <select id="status">
+      <option value="pendente">🟡 Pendente</option>
+      <option value="andamento">🔵 Em andamento</option>
+      <option value="concluido">🟢 Concluído</option>
+    </select>
+
+    <div class="actions">
+      <button onclick="closeModal()">Cancelar</button>
+      <button onclick="saveTask()">Salvar</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
